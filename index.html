@@ -374,9 +374,52 @@
                         <div class="req-icon icon-purple"><i class="bi bi-palette-fill"></i></div>
                         <h4 class="fw-bold mb-3">3. קובץ CSS מרכזי (style.css)</h4>
                         <ul class="req-list">
-                            <li>קובץ עיצוב חיצוני אחד שמשותף <strong>לכל 6 העמודים</strong> (הראשי + 5 עמודי המשנה).</li>
+                            <li>קובץ עיצוב חיצוני אחד שמשותף <strong>לכל עמודי האתר</strong> (הראשי, 5 עמודי המשנה ודפי הטפסים).</li>
                             <li>הקובץ יכיל הגדרות עיצוב עבור <strong>הכותרות והטקסטים</strong> (גופן, גודל, צבעים, ריווחים וכו').</li>
                             <li>כל העמודים יקושרו לקובץ זה באמצעות תגית <code>&lt;link&gt;</code> ויעבדו לפיו.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 4: Login Page -->
+                <div class="col-lg-4">
+                    <div class="req-card">
+                        <div class="req-icon" style="background-color: #fef3c7; color: #b45309;"><i class="bi bi-box-arrow-in-left"></i></div>
+                        <h4 class="fw-bold mb-3">ג. דף כניסה (Login)</h4>
+                        <ul class="req-list">
+                            <li>טופס הכולל <strong>שם משתמש</strong> ו<strong>סיסמה</strong>.</li>
+                            <li>כפתור שליחה (<code>submit</code>).</li>
+                            <li>קישור ל<strong>טופס הרשמה</strong> (Register).</li>
+                            <li>קישור ל<strong>טופס שחזור סיסמה</strong> (Recover Password).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 5: Register Page -->
+                <div class="col-lg-4">
+                    <div class="req-card">
+                        <div class="req-icon" style="background-color: #dcfce7; color: #15803d;"><i class="bi bi-person-plus-fill"></i></div>
+                        <h4 class="fw-bold mb-3">ד. דף הרשמה (Register / SignUp)</h4>
+                        <ul class="req-list">
+                            <li><strong>פרטי חשבון:</strong> שם משתמש, סיסמה ואימות סיסמה.</li>
+                            <li><strong>פרטים אישיים:</strong> שם פרטי, שם משפחה, עיר, טלפון ומייל.</li>
+                            <li><strong>מין:</strong> בחירה באמצעות כפתורי רדיו (<code>radio</code>).</li>
+                            <li><strong>שחזור סיסמה:</strong> 2 שאלות (רשימת בחירה) ותשובה לכל שאלה.</li>
+                            <li>כפתור <strong>שלח</strong> (<code>submit</code>) וכפתור <strong>אתחל</strong> (<code>reset</code>).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 6: Recover Password Page -->
+                <div class="col-lg-4">
+                    <div class="req-card">
+                        <div class="req-icon" style="background-color: #fee2e2; color: #b91c1c;"><i class="bi bi-key-fill"></i></div>
+                        <h4 class="fw-bold mb-3">ה. דף שחזור סיסמה (Recover Password)</h4>
+                        <ul class="req-list">
+                            <li>שדה להזנת <strong>שם משתמש</strong>.</li>
+                            <li><strong>שתי שאלות לשחזור סיסמה</strong> (רשימת בחירה).</li>
+                            <li>שדות להזנת <strong>התשובות</strong> לשתי השאלות.</li>
+                            <li>כפתור שליחה (<code>submit</code>).</li>
                         </ul>
                     </div>
                 </div>
@@ -398,6 +441,10 @@
                         <div class="tree-item ps-4">
                             <span>📄 page1.html ... page5.html</span>
                             <span class="tree-desc">5 עמודי המשנה (תנו להם שמות באנגלית)</span>
+                        </div>
+                        <div class="tree-item ps-4">
+                            <span>📄 login.html / register.html / recover.html</span>
+                            <span class="tree-desc">דפי הכניסה, ההרשמה ושחזור הסיסמה</span>
                         </div>
                         <div class="tree-item ps-4">
                             <span>🎨 style.css</span>
@@ -574,6 +621,155 @@
                             <button class="copy-btn" onclick="copyCode(this)">העתק</button>
 <pre class="mb-0">&lt;p&gt;שורה ראשונה&lt;br&gt;שורה שנייה מיד מתחתיה&lt;/p&gt;
 &lt;hr&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 2B: Forms & Advanced HTML Elements Guide -->
+        <section class="mb-5">
+            <h2 class="section-title"><i class="bi bi-ui-checks-grid"></i> מדריך טפסים ואלמנטים מתקדמים (HTML Forms)</h2>
+            <p class="text-muted mb-4">טפסים נועדו לקלוט מידע מהמשתמש ולשלוח אותו לשרת. אלו הפקדים והמאפיינים המרכזיים שתשתמשו בהם בדפי הכניסה, ההרשמה ושחזור הסיסמה:</p>
+
+            <div class="row g-3">
+                <!-- form -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">תגית הטופס ומאפייניה</h5>
+                            <span class="tag-badge">&lt;form&gt; ... &lt;/form&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            עוטפת את כל הפקדים שקולטים נתונים מהמשתמש. מאפיינים עיקריים:<br>
+                            • <code>method="get"</code> – שולח נתונים כחלק מכתובת ה-URL (גלוי למשתמש).<br>
+                            • <code>method="post"</code> – שולח נתונים בצורה נסתרת (מומלץ לסיסמאות).<br>
+                            • <code>action</code> – הדף בשרת שאליו נשלחים הנתונים (אם לא מציינים, ברירת המחדל היא הדף הנוכחי).<br>
+                            • <code>id</code> – שם ייחודי לטופס עבור JavaScript, C# ו-CSS.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;form id="form1" method="post" action="../Privacy"&gt;
+  &lt;!-- כאן מציבים את פקדי הקלט --&gt;
+&lt;/form&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- label & input text/password -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">תווית, טקסט וסיסמה</h5>
+                            <div>
+                                <span class="tag-badge">&lt;label&gt;</span>
+                                <span class="tag-badge">&lt;input&gt;</span>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            • <code>&lt;label&gt;</code> – תווית טקסט בלבד שאינה קולטת נתונים.<br>
+                            • <code>type="text"</code> – תיבה לקליטת טקסט רגיל (שם משתמש, עיר וכו').<br>
+                            • <code>type="password"</code> – תיבה לקליטת סיסמה (מסתירה את התווים).
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;label for="userName"&gt;UserName:&lt;/label&gt;
+&lt;input type="text" name="userName" id="userName" /&gt;
+&lt;br /&gt;&lt;br /&gt;
+&lt;label for="pass"&gt;Password:&lt;/label&gt;
+&lt;input type="password" name="pass" id="pass" /&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- buttons -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">כפתורים (שליחה, איפוס, רגיל)</h5>
+                            <span class="tag-badge">submit / reset / button</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            • <code>type="submit"</code> – שולח את נתוני הטופס לשרת.<br>
+                            • <code>type="reset"</code> – מאפס ומנקה את כל השדות בטופס.<br>
+                            • <code>type="button"</code> – כפתור רגיל (לשימוש עתידי עם JavaScript).
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;input type="submit" value="send" /&gt;
+&lt;input type="reset" value="reset" /&gt;
+&lt;input type="button" name="btn" id="btn" value="button" /&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- radio -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">כפתורי רדיו (בחירה יחידה)</h5>
+                            <span class="tag-badge">type="radio"</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            נועדו לבחירת אפשרות <strong>אחת בלבד</strong> מתוך מספר אפשרויות (למשל מין בדף ההרשמה).<br>
+                            <strong>שימו לב:</strong> המאפיין <code>name</code> חייב להיות זהה לכל הכפתורים בקבוצה!
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;input type="radio" id="male" name="gender" value="male"&gt;
+&lt;label for="male"&gt;Male&lt;/label&gt; &amp;nbsp;
+&lt;input type="radio" id="female" name="gender" value="female"&gt;
+&lt;label for="female"&gt;Female&lt;/label&gt; &amp;nbsp;
+&lt;input type="radio" id="other" name="gender" value="other"&gt;
+&lt;label for="other"&gt;Other&lt;/label&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- select -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">רשימה נפתחת</h5>
+                            <span class="tag-badge">&lt;select&gt; + &lt;option&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            רשימת בחירה נפתחת (שימושית לשאלות שחזור סיסמה). מוגדרת באמצעות <code>&lt;select&gt;</code> ובתוכה תגיות <code>&lt;option&gt;</code> לכל אפשרות.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;label for="q1"&gt;בחרו שאלה לשחזור:&lt;/label&gt;
+&lt;select id="q1" name="q1"&gt;
+  &lt;option value="null" selected="selected"&gt;&lt;/option&gt;
+  &lt;option value="pet"&gt;מה שם חיית המחמד הראשונה?&lt;/option&gt;
+  &lt;option value="city"&gt;באיזו עיר נולדת?&lt;/option&gt;
+&lt;/select&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- checkbox & date & datalist -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">פקדים נוספים שחשוב להכיר</h5>
+                            <div>
+                                <span class="tag-badge">checkbox</span>
+                                <span class="tag-badge">date</span>
+                                <span class="tag-badge">datalist</span>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            • <code>type="checkbox"</code> – תיבת בחירה המאפשרת בחירה מרובה (תחביבים וכו').<br>
+                            • <code>type="date"</code> – קליטת תאריך מלוח שנה.<br>
+                            • <code>&lt;datalist&gt;</code> – רשימת ערכים מוצעים המקושרת לתיבת <code>&lt;input list="..."&gt;</code>.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;input type="checkbox" id="music" name="music" value="music"&gt;
+&lt;label for="music"&gt;music&lt;/label&gt;
+&lt;input type="date" name="date" id="date" /&gt;</pre>
                         </div>
                     </div>
                 </div>
