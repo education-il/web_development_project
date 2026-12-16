@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הנחיות לפרויקט בתכנות באינטרנט - שלב 1: HTML &amp; CSS</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Heebo & Fira Code -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #0ea5e9;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --code-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        /* Top Navigation Menu */
+        .main-navbar {
+            background-color: #0f172a;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .main-navbar .navbar-brand {
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .main-navbar .nav-link {
+            color: #cbd5e1;
+            font-weight: 500;
+            padding: 0.55rem 0.9rem;
+            border-radius: 0.5rem;
+            margin: 0 0.15rem;
+            transition: all 0.2s ease;
+        }
+
+        .main-navbar .nav-link:hover:not(.disabled) {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-navbar .nav-link.active {
+            color: #ffffff;
+            background-color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .main-navbar .nav-link.disabled {
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .soon-badge {
+            font-size: 0.7rem;
+            background-color: rgba(148, 163, 184, 0.2);
+            color: #94a3b8;
+            padding: 0.15rem 0.45rem;
+            border-radius: 50px;
+            margin-right: 0.3rem;
+        }
+
+        /* Hero Section */
+        .hero-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+            color: white;
+            padding: 3.5rem 1.5rem;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-badge {
+            background-color: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .example-btn {
+            background-color: #facc15;
+            color: #0f172a;
+            font-weight: 700;
+            border: none;
+            padding: 0.85rem 1.75rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(250, 204, 21, 0.4);
+        }
+
+        .example-btn:hover {
+            background-color: #fde047;
+            color: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(250, 204, 21, 0.5);
+        }
+
+        /* Cards & Sections */
+        .section-title {
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .req-card {
+            background: var(--card-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            height: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .req-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .req-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .icon-blue { background-color: #dbeafe; color: #1d4ed8; }
+        .icon-teal { background-color: #ccfbf1; color: #0f766e; }
+        .icon-purple { background-color: #f3e8ff; color: #7e22ce; }
+
+        .req-list {
+            padding-right: 1.2rem;
+            margin-bottom: 0;
+        }
+
+        .req-list li {
+            margin-bottom: 0.6rem;
+        }
+
+        /* Folder Tree */
+        .folder-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .tree-item {
+            font-family: 'Fira Code', monospace;
+            direction: ltr;
+            text-align: left;
+            padding: 0.35rem 0.6rem;
+            border-radius: 0.4rem;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px dashed #f1f5f9;
+        }
+
+        .tree-item:last-child {
+            border-bottom: none;
+        }
+
+        .tree-desc {
+            font-family: 'Heebo', sans-serif;
+            direction: rtl;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Code Blocks */
+        .code-wrapper {
+            position: relative;
+            background-color: var(--code-bg);
+            color: #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1.1rem;
+            margin-top: 0.75rem;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.4rem;
+            padding: 0.25rem 0.6rem;
+            font-family: 'Heebo', sans-serif;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .tag-badge {
+            font-family: 'Fira Code', monospace;
+            direction: ltr;
+            display: inline-block;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 0.15rem 0.55rem;
+            border-radius: 0.4rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Tabs */
+        .nav-pills .nav-link {
+            color: var(--text-main);
+            font-weight: 600;
+            border-radius: 0.6rem;
+            padding: 0.6rem 1.1rem;
+            border: 1px solid #e2e8f0;
+            background: white;
+            margin-left: 0.4rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding: 1.5rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Main Navigation Menu (All 5 Project Stages) -->
+    <nav class="navbar navbar-expand-lg navbar-dark main-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-laptop me-2 text-info"></i>פרויקט בתכנות באינטרנט
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#stagesNavbar" aria-controls="stagesNavbar" aria-expanded="false" aria-label="תפריט">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="stagesNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">
+                            1. HTML &amp; CSS
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">
+                            2. JavaScript <span class="soon-badge">בקרוב</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">
+                            3. תכנות צד שרת (Razor Pages) <span class="soon-badge">בקרוב</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">
+                            4. SQL <span class="soon-badge">בקרוב</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">
+                            5. ADO.Net <span class="soon-badge">בקרוב</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="hero-header text-center">
+        <div class="container">
+            <span class="hero-badge"><i class="bi bi-code-slash me-1"></i> שלב 1 מתוך 5: HTML &amp; CSS (+ Bootstrap)</span>
+            <h1 class="display-5 fw-bold mb-3">מדריך והנחיות להגשת שלב 1</h1>
+            <p class="lead mx-auto mb-4" style="max-width: 720px; opacity: 0.95;">
+                כאן מרוכזות כל הדרישות לבניית האתר שלכם, הסברים פשוטים על תגיות ורכיבים שתצטרכו להכיר, וקטעי קוד מוכנים שיעזרו לכם לבנות את הפרויקט צעד אחר צעד.
+            </p>
+            <a href="https://myisrael-5pages-fgbnhmeze4f4c9cy.israelcentral-01.azurewebsites.net/" target="_blank" rel="noopener noreferrer" class="btn example-btn">
+                <i class="bi bi-box-arrow-up-left me-2"></i> צפייה באתר לדוגמא
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Section 1: Project Requirements -->
+        <section class="mb-5">
+            <h2 class="section-title"><i class="bi bi-list-check"></i> מה צריך להגיש בשלב 1?</h2>
+            <div class="row g-4">
+                <!-- Card 1: Main Page -->
+                <div class="col-lg-4">
+                    <div class="req-card">
+                        <div class="req-icon icon-blue"><i class="bi bi-house-door-fill"></i></div>
+                        <h4 class="fw-bold mb-3">1. עמוד ראשי (index.html)</h4>
+                        <ul class="req-list">
+                            <li><strong>כותרת ראשית</strong> ברורה לנושא האתר.</li>
+                            <li><strong>פסקת הסבר קצרה</strong> שמציגה את הנושא הכללי של האתר.</li>
+                            <li><strong>5 תמונות של תתי-נושאים</strong> המסודרות בעזרת <strong>גריד של בוטסטראפ (Bootstrap Grid)</strong>.</li>
+                            <li>לכל תמונה יהיו <strong>כותרת משנה</strong> וכמה מילות הסבר.</li>
+                            <li>לחיצה על כל תמונה/כרטיס <strong>תקשר לעמוד המשנה</strong> המתאים.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: 5 Subpages -->
+                <div class="col-lg-4">
+                    <div class="req-card">
+                        <div class="req-icon icon-teal"><i class="bi bi-files"></i></div>
+                        <h4 class="fw-bold mb-3">2. חמישה עמודי משנה</h4>
+                        <ul class="req-list">
+                            <li><strong>כותרת</strong> מתאימה לתת-הנושא של העמוד.</li>
+                            <li><strong>פסקה שמסבירה את הנושא</strong> – לא משפט בודד, אלא פסקה מלאה של <strong>לפחות 100 מילים</strong>.</li>
+                            <li><strong>קרוסלת תמונות (Bootstrap Carousel)</strong> הכוללת <strong>לפחות 3 תמונות</strong>.</li>
+                            <li><strong>מתחת לכל תמונה בקרוסלה</strong> יופיעו כמה מילים שמסבירות מה רואים בה.</li>
+                            <li><strong>כפתור חזרה לעמוד הראשי</strong> בכל אחד מהעמודים.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 3: Central CSS -->
+                <div class="col-lg-4">
+                    <div class="req-card">
+                        <div class="req-icon icon-purple"><i class="bi bi-palette-fill"></i></div>
+                        <h4 class="fw-bold mb-3">3. קובץ CSS מרכזי (style.css)</h4>
+                        <ul class="req-list">
+                            <li>קובץ עיצוב חיצוני אחד שמשותף <strong>לכל 6 העמודים</strong> (הראשי + 5 עמודי המשנה).</li>
+                            <li>הקובץ יכיל הגדרות עיצוב עבור <strong>הכותרות והטקסטים</strong> (גופן, גודל, צבעים, ריווחים וכו').</li>
+                            <li>כל העמודים יקושרו לקובץ זה באמצעות תגית <code>&lt;link&gt;</code> ויעבדו לפיו.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Folder Structure -->
+            <div class="folder-box mt-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-folder2-open text-warning me-2"></i> כך צריכה להיראות תיקיית הפרויקט שלכם:</h5>
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-7">
+                        <div class="tree-item">
+                            <span>📁 MyProject/</span>
+                            <span class="tree-desc">התיקייה הראשית של הפרויקט</span>
+                        </div>
+                        <div class="tree-item ps-4">
+                            <span>📄 index.html</span>
+                            <span class="tree-desc">העמוד הראשי (עם הגריד של 5 התמונות)</span>
+                        </div>
+                        <div class="tree-item ps-4">
+                            <span>📄 page1.html ... page5.html</span>
+                            <span class="tree-desc">5 עמודי המשנה (תנו להם שמות באנגלית)</span>
+                        </div>
+                        <div class="tree-item ps-4">
+                            <span>🎨 style.css</span>
+                            <span class="tree-desc">קובץ העיצוב המרכזי לכל האתר</span>
+                        </div>
+                        <div class="tree-item ps-4">
+                            <span>📁 images/</span>
+                            <span class="tree-desc">תיקייה עם כל התמונות של האתר</span>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="alert alert-info mb-0 border-0" style="background-color: #eff6ff; color: #1e3a8a;">
+                            <h6 class="fw-bold"><i class="bi bi-lightbulb-fill text-warning me-1"></i> טיפ חשוב לשמות קבצים:</h6>
+                            <p class="small mb-0">
+                                השתמשו רק באותיות באנגלית, מספרים או קו תחתון בשמות של קבצים ותמונות (למשל <code>galilee.html</code> או <code>pic1.jpg</code>), וללא רווחים או אותיות בעברית – כך הקישורים והתמונות יעבדו תמיד בלי תקלות.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Basic HTML Tags Guide -->
+        <section class="mb-5">
+            <h2 class="section-title"><i class="bi bi-code-square"></i> מדריך תגיות HTML בסיסיות</h2>
+            <p class="text-muted mb-4">הכירו את התגיות הבסיסיות שמרכיבות כל דף אינטרנט – חשוב להבין מה תפקידה של כל תגית ואיך כותבים אותה:</p>
+
+            <div class="row g-3">
+                <!-- head -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">ראש העמוד</h5>
+                            <span class="tag-badge">&lt;head&gt; ... &lt;/head&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            מכיל הגדרות "מאחורי הקלעים" של הדף שהגולש לא רואה בתוך המסך עצמו: קידוד שפה, קישור לקובץ ה-CSS, קישור לבוטסטראפ וכותרת הלשונית.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;שם האתר שלי&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- title -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">כותרת הלשונית (Tab)</h5>
+                            <span class="tag-badge">&lt;title&gt; ... &lt;/title&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            נמצאת בתוך ה-<code>&lt;head&gt;</code> וקובעת את הטקסט שיופיע בלשונית למעלה בדפדפן (וגם בתוצאות החיפוש בגוגל).
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;title&gt;טיולים בישראל - עמוד ראשי&lt;/title&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- body -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">גוף העמוד</h5>
+                            <span class="tag-badge">&lt;body&gt; ... &lt;/body&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            מכיל את כל התוכן הגלוי שהמשתמש רואה על המסך: כותרות, טקסטים, תמונות, כפתורים וקישורים.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;body&gt;
+  &lt;h1&gt;ברוכים הבאים לאתר שלי&lt;/h1&gt;
+  &lt;p&gt;כאן מופיע כל התוכן של הדף.&lt;/p&gt;
+&lt;/body&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- headings -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">כותרות</h5>
+                            <span class="tag-badge">&lt;h1&gt; עד &lt;h6&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            תגיות לכותרות לפי סדר חשיבות: <code>&lt;h1&gt;</code> היא הכותרת הראשית והגדולה ביותר בדף, <code>&lt;h2&gt;</code> כותרת משנה, וכן הלאה עד <code>&lt;h6&gt;</code>.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;h1&gt;כותרת ראשית של העמוד&lt;/h1&gt;
+&lt;h2&gt;כותרת משנה&lt;/h2&gt;
+&lt;h3&gt;כותרת קטנה יותר&lt;/h3&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- paragraph -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">טקסט / פסקה</h5>
+                            <span class="tag-badge">&lt;p&gt; ... &lt;/p&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            משמשת לכתיבת פסקאות טקסט. הדפדפן מוסיף אוטומטית רווח קטן לפני ואחרי כל פסקה.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;p&gt;זוהי פסקת טקסט שמסבירה על הנושא של העמוד.&lt;/p&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- image -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">תמונה (כולל רוחב וגובה)</h5>
+                            <span class="tag-badge">&lt;img&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            תגית יחידה (ללא תגית סוגרת) להצגת תמונה. <code>src</code> קובע את נתיב התמונה, <code>alt</code> תיאור טקסטואלי, <code>width</code> רוחב בפיקסלים, ו-<code>height</code> גובה בפיקסלים.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;img src="images/galilee.jpg" alt="נוף בגליל" width="400" height="250"&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- links -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">קישורים</h5>
+                            <span class="tag-badge">&lt;a href="..."&gt; ... &lt;/a&gt;</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            יוצרת קישור לעמוד אחר באתר או לאתר חיצוני. המאפיין <code>href</code> קובע לאן עוברים בלחיצה. (הוספת <code>target="_blank"</code> פותחת בלשונית חדשה).
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;a href="page1.html"&gt;מעבר לעמוד הראשון&lt;/a&gt;
+&lt;a href="https://www.google.com" target="_blank"&gt;גוגל&lt;/a&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- br and hr -->
+                <div class="col-md-6">
+                    <div class="req-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">קפיצת שורה וקו הפרדה</h5>
+                            <div>
+                                <span class="tag-badge">&lt;br&gt;</span>
+                                <span class="tag-badge">&lt;hr&gt;</span>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            שתי תגיות בודדות (ללא תגית סוגרת):<br>
+                            <code>&lt;br&gt;</code> – ירידת שורה (Enter) בתוך הטקסט בלי לפתוח פסקה חדשה.<br>
+                            <code>&lt;hr&gt;</code> – מציירת קו אופקי לרוחב המסך כדי להפריד בין חלקים.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+<pre class="mb-0">&lt;p&gt;שורה ראשונה&lt;br&gt;שורה שנייה מיד מתחתיה&lt;/p&gt;
+&lt;hr&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Bootstrap & Central CSS Ready Code -->
+        <section class="mb-5">
+            <h2 class="section-title"><i class="bi bi-braces-asterisk"></i> הסברים וקוד מוכן לרכיבי הפרויקט</h2>
+            <p class="text-muted mb-3">בחרו בלשונית המתאימה כדי לראות הסבר קצר וקטע קוד מוכן להעתקה:</p>
+
+            <ul class="nav nav-pills mb-3" id="codeTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="grid-tab" data-bs-toggle="pill" data-bs-target="#grid-pane" type="button" role="tab">
+                        <i class="bi bi-grid-3x2-gap me-1"></i> גריד בוטסטראפ (5 תמונות)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="carousel-tab" data-bs-toggle="pill" data-bs-target="#carousel-pane" type="button" role="tab">
+                        <i class="bi bi-images me-1"></i> קרוסלת תמונות (3+ תמונות)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="css-tab" data-bs-toggle="pill" data-bs-target="#css-pane" type="button" role="tab">
+                        <i class="bi bi-filetype-css me-1"></i> קובץ CSS מרכזי
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="back-tab" data-bs-toggle="pill" data-bs-target="#back-pane" type="button" role="tab">
+                        <i class="bi bi-arrow-return-right me-1"></i> כפתור חזרה לראשי
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="codeTabsContent">
+                <!-- Tab 1: Grid -->
+                <div class="tab-pane fade show active" id="grid-pane" role="tabpanel">
+                    <div class="req-card">
+                        <h5 class="fw-bold">איך עובד הגריד של בוטסטראפ (Bootstrap Grid)?</h5>
+                        <p class="small text-muted">
+                            בוטסטראפ מחלק את רוחב המסך ל-<strong>12 עמודות</strong>. כדי לסדר 5 כרטיסים/תמונות בצורה מסודרת, עוטפים אותם ב-<code>&lt;div class="container"&gt;</code> ובתוכו <code>&lt;div class="row"&gt;</code>. לכל תמונה נותנים מחלקה כמו <code>col-md-4</code> (שלוש תמונות בשורה הראשונה, ושתיים בשורה השנייה). שימו לב שכל תמונה עטופה בתגית <code>&lt;a href="..."&gt;</code> כדי שלחיצה עליה תוביל לעמוד המשנה.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק קוד</button>
+<pre class="mb-0">&lt;div class="container my-4"&gt;
+  &lt;div class="row g-4 justify-content-center"&gt;
+    
+    &lt;!-- פריט 1 מתוך 5 --&gt;
+    &lt;div class="col-md-4"&gt;
+      &lt;div class="card h-100 text-center"&gt;
+        &lt;a href="page1.html"&gt;
+          &lt;img src="images/pic1.jpg" class="card-img-top" alt="תיאור תמונה 1"&gt;
+        &lt;/a&gt;
+        &lt;div class="card-body"&gt;
+          &lt;h3 class="card-title"&gt;כותרת משנה 1&lt;/h3&gt;
+          &lt;p class="card-text"&gt;כמה מילים שמסבירות על תת-הנושא הראשון.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- שכפלו את הבלוק של col-md-4 עוד 4 פעמים עבור page2.html עד page5.html --&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Carousel -->
+                <div class="tab-pane fade" id="carousel-pane" role="tabpanel">
+                    <div class="req-card">
+                        <h5 class="fw-bold">קרוסלת תמונות עם הסבר מתחת לכל תמונה</h5>
+                        <p class="small text-muted">
+                            בקרוסלה של בוטסטראפ (<code>carousel</code>), כל שקופית מוגדרת עם <code>carousel-item</code> (הראשונה חייבת לכלול גם <code>active</code>). כדי שהכיתוב יופיע <strong>מתחת לתמונה</strong> (ולא יסתיר אותה), מוסיפים פסקת הסבר רגילה מתחת לתגית ה-<code>&lt;img&gt;</code> בתוך כל שקופית.
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק קוד</button>
+<pre class="mb-0">&lt;div id="myCarousel" class="carousel slide my-4" data-bs-ride="carousel"&gt;
+  &lt;div class="carousel-inner"&gt;
+
+    &lt;!-- תמונה 1 (חובה active) --&gt;
+    &lt;div class="carousel-item active text-center"&gt;
+      &lt;img src="images/slide1.jpg" class="d-block w-100 rounded" alt="תמונה 1"&gt;
+      &lt;p class="mt-2 fw-bold"&gt;כמה מילים שמסבירות מה רואים בתמונה הראשונה.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- תמונה 2 --&gt;
+    &lt;div class="carousel-item text-center"&gt;
+      &lt;img src="images/slide2.jpg" class="d-block w-100 rounded" alt="תמונה 2"&gt;
+      &lt;p class="mt-2 fw-bold"&gt;כמה מילים שמסבירות מה רואים בתמונה השנייה.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- תמונה 3 --&gt;
+    &lt;div class="carousel-item text-center"&gt;
+      &lt;img src="images/slide3.jpg" class="d-block w-100 rounded" alt="תמונה 3"&gt;
+      &lt;p class="mt-2 fw-bold"&gt;כמה מילים שמסבירות מה רואים בתמונה השלישית.&lt;/p&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+  &lt;!-- כפתורי דפדוף ימינה ושמאלה --&gt;
+  &lt;button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev"&gt;
+    &lt;span class="carousel-control-prev-icon"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next"&gt;
+    &lt;span class="carousel-control-next-icon"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: CSS -->
+                <div class="tab-pane fade" id="css-pane" role="tabpanel">
+                    <div class="req-card">
+                        <h5 class="fw-bold">איך מחברים קובץ CSS מרכזי לכל העמודים?</h5>
+                        <p class="small text-muted">
+                            יוצרים קובץ בשם <code>style.css</code> באותה תיקייה, ומקשרים אליו בתוך תגית ה-<code>&lt;head&gt;</code> של <strong>כל</strong> עמוד באתר (הראשי ו-5 עמודי המשנה). כך כל שינוי שתעשו ב-<code>style.css</code> ישפיע מיד על כל הכותרות והטקסטים באתר!
+                        </p>
+                        <div class="code-wrapper mb-3">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק HTML</button>
+<pre class="mb-0">&lt;!-- להוסיף בתוך ה-&lt;head&gt; בכל אחד מהעמודים --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+                        </div>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק CSS</button>
+<pre class="mb-0">/* דוגמה לתוכן הקובץ style.css */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f9;
+    color: #222222;
+}
+
+h1 {
+    color: #1d4ed8;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+h2, h3 {
+    color: #0f766e;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #334155;
+}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Back Button -->
+                <div class="tab-pane fade" id="back-pane" role="tabpanel">
+                    <div class="req-card">
+                        <h5 class="fw-bold">כפתור חזרה לעמוד הראשי</h5>
+                        <p class="small text-muted">
+                            בכל אחד מחמשת עמודי המשנה חובה לשים כפתור שמחזיר את הגולש לעמוד הראשי (<code>index.html</code>). אפשר לעצב תגית <code>&lt;a&gt;</code> כמו כפתור בעזרת המחלקות של בוטסטראפ (<code>btn btn-primary</code>).
+                        </p>
+                        <div class="code-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">העתק קוד</button>
+<pre class="mb-0">&lt;a href="index.html" class="btn btn-primary mt-3"&gt;חזרה לעמוד הראשי&lt;/a&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            בהצלחה בבניית האתר! זכרו לבדוק שכל הקישורים, התמונות וקובץ ה-CSS עובדים לפני ההגשה.
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle (for Carousel & Tabs) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Copy code snippet helper
+        function copyCode(button) {
+            const codeBlock = button.nextElementSibling;
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerText;
+                button.innerText = 'הועתק!';
+                button.style.backgroundColor = '#16a34a';
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.backgroundColor = '';
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
